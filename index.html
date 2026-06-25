@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>53EDO 替身和弦计算器</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <h1>53EDO 替身和弦计算器</h1>
+          <p>用谐波片段生成听感近似某个 step 的两音或三音复合音。</p>
+        </div>
+        <label class="root-control">
+          根音
+          <select id="rootSelect">
+            <option>C3</option>
+            <option>G3</option>
+            <option selected>C4</option>
+            <option>D4</option>
+            <option>F4</option>
+            <option>G4</option>
+            <option>C5</option>
+          </select>
+        </label>
+      </header>
+
+      <section class="calculator">
+        <div class="target-panel">
+          <div class="section-title">听感类似</div>
+          <input id="targetInput" class="target-input" type="number" step="1" value="22" />
+          <div class="mode-toggle" role="group" aria-label="和弦模式">
+            <button id="dyadBtn" type="button">两音</button>
+            <button id="triadBtn" class="active" type="button">三音</button>
+          </div>
+          <div class="target-actions">
+            <button id="auditionTargetBtn" type="button">试听目标</button>
+            <button id="clearBtn" type="button">清空</button>
+          </div>
+        </div>
+
+        <div class="slot-panel">
+          <div class="section-title">实际发声</div>
+          <div id="slotGrid" class="slot-grid"></div>
+          <div class="main-actions">
+            <button id="generateBtn" type="button">随机生成</button>
+            <button id="completeBtn" type="button">补空框</button>
+            <button id="auditionChordBtn" type="button">试听和弦</button>
+            <button id="copyBtn" type="button">复制</button>
+          </div>
+          <output id="resultText" class="result-text"></output>
+        </div>
+      </section>
+
+      <section class="analysis">
+        <div>
+          <div class="section-title">模板</div>
+          <div id="templateList" class="template-list"></div>
+        </div>
+        <canvas id="pitchCanvas" width="720" height="168" aria-label="音高关系图"></canvas>
+      </section>
+    </main>
+
+    <script src="core.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
